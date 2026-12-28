@@ -1,0 +1,26 @@
+name: LowFireEventManager
+version: '${project.version}'
+main: com.lowfire.eventmanager.LFEventManager
+api-version: '26.1'
+prefix: LFEventManager
+authors: [ LowFire ]
+description: Gestor profesional de eventos en vivo mediante línea de tiempo y EventMarkers.
+
+commands:
+  em:
+    description: Comando principal de gestión y dirección de eventos.
+    usage: /em <subcomando> [argumentos...]
+    aliases: [ lfem, eventmanager ]
+  order:
+    description: Libera eventos congelados en estado WAITING_ORDER.
+    usage: /order [evento] [marker_id]
+
+permissions:
+  lfem.admin:
+    description: Control total sobre la configuración y edición de eventos y markers.
+    default: op
+    children:
+      lfem.director: true
+  lfem.director:
+    description: Control en vivo de eventos (start, pause, resume, stop, skip, order).
+    default: op
