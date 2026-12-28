@@ -59,8 +59,8 @@ public class StorageManager {
 
             GameEvent event = new GameEvent(eventKey, worldName, loop, description);
 
-            List> markerList = sec.getMapList("markers");
-            for (Map<?, ?> map : markerList) {
+            var markerList = sec.getMapList("markers");
+            for (var map : markerList) {
                 Object idObj = map.get("id");
                 if (!(idObj instanceof Number num)) continue;
                 int id = num.intValue();
@@ -114,7 +114,7 @@ public class StorageManager {
             yaml.set(base + ".loop", event.isLoop());
             yaml.set(base + ".description", event.getDescription());
 
-            List> serializedMarkers = event.getMarkers().stream().map(marker -> {
+            var serializedMarkers = event.getMarkers().stream().map(marker -> {
                 Map<String, Object> m = new LinkedHashMap<>();
                 m.put("id", marker.getId());
                 for (EventMarker.Phase phase : EventMarker.Phase.values()) {
