@@ -1,0 +1,17 @@
+# Contador global autoincremental de IDs de markers (NO modificar manualmente salvo necesidad)
+next-marker-id: 1
+
+# Límite máximo de mobs que un solo marker puede spawnear
+max-spawn-per-marker: 50
+
+# Cantidad de mobs por lote cuando se spawnean más de 10 entidades en un marker
+spawn-batch-size: 10
+
+# Buscar bloque sólido seguro automáticamente al spawnear mobs
+safe-spawn: true
+
+# Cargar chunks temporalmente si están descargados al spawnear mobs o modificar bloques
+load-unloaded-chunks: true
+
+# Markers mostrados por página en /em timeline
+timeline-page-size: 8
